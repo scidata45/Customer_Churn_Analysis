@@ -2,7 +2,7 @@
 
 A 6-month internship project that uses SQL and Python to understand why telecom customers leave (churn) and to predict which customers are likely to leave next.
 
-Author: [Your Name]
+Author: Dhanashree Patil
 Status: Week 1 of 26 (setup and understanding)
 
 ## Problem
