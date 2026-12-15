@@ -1,0 +1,2 @@
+- Using SQLite because it is a single file and needs no server.
+- The data is synthetic, so results show the method, not real facts.
