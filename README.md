@@ -1,1 +1,85 @@
 ﻿# Customer Churn Analysis
+
+A 6-month internship project that uses SQL and Python to understand why telecom customers leave (churn) and to predict which customers are likely to leave next.
+
+Author: [Your Name]
+Status: Week 1 of 26 (setup and understanding)
+
+## Problem
+
+A telecom company loses revenue when customers leave. Keeping an existing customer costs less than finding a new one. This project aims to:
+
+- find which customers churn and why
+- build a model that predicts churn
+- show the company which customers are at high risk, so it can act early
+
+See [docs/problem_statement.md](docs/problem_statement.md) for the full problem statement.
+
+## Data
+
+The data is in a SQLite database (`data/churn.db`) with 4 tables, linked by `customer_id`:
+
+| Table | What it holds |
+|---|---|
+| `customers` | gender, senior citizen, partner, dependents |
+| `services` | phone, internet, tech support, streaming and other services |
+| `contracts_billing` | tenure, contract type, payment method, charges |
+| `churn_labels` | whether the customer churned (Yes or No) |
+
+There are 7,043 customers, and about 26% of them churned.
+
+> **Note:** this is **synthetic** (computer-generated) practice data, made to look like the real Telco customer churn data. Results in this project show the method, not real-world facts. The database is created by `sql/02_generate_db.py` using the schema in `sql/01_schema.sql`.
+
+## Project plan
+
+| Phase | Weeks | What happens |
+|---|---|---|
+| 1. Foundations (SQL) | 1-4 | Setup, database, SQL exploration, advanced SQL |
+| 2. SQL features and cleaning | 5-7 | Feature engineering, data quality checks, cleaning in Python |
+| 3. EDA | 8-9 | Exploratory analysis, statistical tests, business insights |
+| 4. Modeling | 10-15 | Baseline, tree models, XGBoost, class imbalance, tuning, evaluation |
+| 5. Interpretation and write-back | 16-17 | Feature importance, SHAP, predictions saved to the database |
+| 6. Productionize | 18-20 | Clean code in `src/`, tests, Streamlit dashboard |
+| 7. Second project (Olist) | 21-24 | SQL analysis and customer segmentation on a second dataset |
+| 8. Reporting | 25-26 | Final report, presentation and handover |
+
+## Folder structure
+
+```
+Customer_Churn_Analysis/
+├── data/           database and data files (the .db file is not uploaded to Git)
+├── docs/           problem statement and other documents
+├── notebooks/      Jupyter notebooks (cleaning, EDA, modeling)
+├── reports/        final report and presentation
+├── sql/            schema, database script and SQL queries
+├── src/            Python code for the final pipeline
+├── DECISIONS.md    reasons for the choices made in this project
+├── requirements.txt
+└── README.md
+```
+
+## How to run
+
+1. Clone the repository and open the folder.
+2. Create and activate a virtual environment:
+   ```
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+3. Install the packages:
+   ```
+   pip install -r requirements.txt
+   ```
+4. Get the database. Either place `churn.db` in the `data/` folder, or create it from the schema and script in `sql/`.
+
+More instructions will be added as the project grows.*
+
+## Tools
+
+Python, SQLite, SQL, pandas, scikit-learn, Jupyter, Git and GitHub.
+
+## Progress
+
+- [x] Week 1: repository, folder structure, environment
+- [ ] Week 1: problem statement and README (draft)
+- [ ] Week 2: database build
