@@ -28,7 +28,7 @@ The data is in a SQLite database (`data/churn.db`) with 4 tables, linked by `cus
 
 There are 7,043 customers, and about 26% of them churned.
 
-> **Note:** this is **synthetic** (computer-generated) practice data, made to look like the real Telco customer churn data. Results in this project show the method, not real-world facts. The database is created by `sql/02_generate_db.py` using the schema in `sql/01_schema.sql`.
+> Note: this is synthetic (computer-generated) practice data, made to look like the real Telco customer churn data. Results in this project show the method, not real-world facts. The database is created by `sql/02_generate_db.py` using the schema in `sql/01_schema.sql`.
 
 ## Project plan
 
@@ -81,5 +81,5 @@ Python, SQLite, SQL, pandas, scikit-learn, Jupyter, Git and GitHub.
 ## Progress
 
 - [x] Week 1: repository, folder structure, environment
-- [ ] Week 1: problem statement and README (draft)
+- [x] Week 1: problem statement and README (draft)
 - [ ] Week 2: database build
