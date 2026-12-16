@@ -72,7 +72,7 @@ Customer_Churn_Analysis/
    ```
 4. Get the database. Either place `churn.db` in the `data/` folder, or create it from the schema and script in `sql/`.
 
-More instructions will be added as the project grows.*
+More instructions will be added as the project grows.
 
 ## Tools
 
