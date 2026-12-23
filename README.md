@@ -78,8 +78,45 @@ More instructions will be added as the project grows.
 
 Python, SQLite, SQL, pandas, scikit-learn, Jupyter, Git and GitHub.
 
+
+## Week 2: Database and SQL practice
+
+## What I did
+- Studied the SQLite database: 4 tables linked by `customer_id`, with primary keys, foreign keys and indexes, plus the `customer_features` view
+- Practised filtering, aggregates, `GROUP BY`, `HAVING`, joins, subqueries, CTEs and window functions
+- Wrote 17 commented business queries
+
+## Key findings
+| Measure | Result |
+|---|---|
+| Total customers | 7,043 |
+| Overall churn rate | 26.0% |
+| Churn: month-to-month contract | 43.4% |
+| Churn: one-year contract | 8.5% |
+| Churn: two-year contract | 1.6% |
+| Churn: electronic check | 42.3% |
+| Churn: automatic payment methods | about 18% |
+
+## Data note
+12 customers have an empty `total_charges` value. These are new customers with zero tenure. I have kept them and will handle them in the cleaning phase.
+
+## Files
+- `sql/01_schema.sql`: database schema
+- `sql/02_generate_db.py`: creates the synthetic database
+- `sql/Business  Questions.sql`: 17 business queries
+- `sql/Practice_set_SQLite.sql`: SQL practice queries
+
+
+
 ## Progress
 
 - [x] Week 1: repository, folder structure, environment
 - [x] Week 1: problem statement and README (draft)
-- [ ] Week 2: database build
+- [x] Week 2: database build (schema, keys, indexes, load script)
+- [x] Week 2: SQL practice and 17 business queries
+- [ ] Week 3: SQL exploration (starts 24 December)
+
+## Status: Week 2 of 26 completed (database and SQL practice)
+
+## Next
+Week 3: SQL exploration of churn by contract, tenure, payment method and services.
