@@ -3,7 +3,7 @@
 A 6-month internship project that uses SQL and Python to understand why telecom customers leave (churn) and to predict which customers are likely to leave next.
 
 Author: Dhanashree Patil
-Status: Week 1 of 26 (setup and understanding)
+Status: Week 3 of 26 completed (SQL exploration)
 
 ## Problem
 
@@ -108,15 +108,39 @@ Python, SQLite, SQL, pandas, scikit-learn, Jupyter, Git and GitHub.
 
 
 
+## Week 3: SQL exploration
+
+## What I did
+- Wrote 18 business queries on churn by contract, tenure, payment method and services, each with its meaning, result and insight
+- Practised `JOIN`, `CASE`, `GROUP BY` and `HAVING`
+- Checked primary and foreign keys, and practised other constraints and subqueries
+
+## Key findings
+| Measure | Result |
+|---|---|
+| Overall churn rate | 26.0% |
+| Churned customers on month-to-month contracts | 91.7% |
+| Churn: first 12 months | 52.3% |
+| Churn: electronic check | 42.3% |
+| Churn: month-to-month with fiber optic | 62.5% |
+
+These results come from synthetic data and show links, not causes.
+
+## Files
+- `sql/03_exploration.sql`: business, constraint and subquery queries
+
+
+
 ## Progress
 
 - [x] Week 1: repository, folder structure, environment
 - [x] Week 1: problem statement and README (draft)
 - [x] Week 2: database build (schema, keys, indexes, load script)
 - [x] Week 2: SQL practice and 17 business queries
-- [ ] Week 3: SQL exploration (starts 24 December)
+- [x] Week 3: SQL exploration (18 business queries)
+- [ ] Week 4: advanced SQL (starts 31 December)
 
-## Status: Week 2 of 26 completed (database and SQL practice)
+## Status: Week 3 of 26 completed (SQL exploration)
 
 ## Next
-Week 3: SQL exploration of churn by contract, tenure, payment method and services.
+Week 4: advanced SQL, including CTEs, window functions, views, indexes, triggers and stored procedure theory.
