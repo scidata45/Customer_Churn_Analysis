@@ -165,16 +165,15 @@ GROUP BY paperless_billing;
 
 -- ===== Day 5 (28 Dec): Services =====
 
--- Q13. Churn by internet service (JOIN) --
--- Meaning: Do services differ? --
+-- Q3. Average charge by contract and churn --
+-- Meaning: Did leavers pay more? --
 
-SELECT s.internet_service, COUNT(*) AS customers,
-       ROUND(100.0*SUM(CASE WHEN l.churn='Yes' THEN 1 ELSE 0 END)/COUNT(*),1) AS churn_rate
-FROM services s
-JOIN churn_labels l ON s.customer_id=l.customer_id
-GROUP BY s.internet_service;
--- Result: Fiber 38.1%, DSL 22.1%, none 5.9% --
--- Insight: Investigate price or quality for fiber. --
+SELECT contract, churn, ROUND(AVG(monthly_charges),2) AS avg_charge
+FROM customer_features
+GROUP BY contract, churn;
+
+-- Result: Churned vs stayed: month-to-month 76.48 vs 54.84, one year 78.84 vs 61.86, two year 85.30 vs 64.27 --
+-- Insight: Churned customers paid more in every contract. --
 
 
 -- Q14. Churn by tech support --
@@ -236,6 +235,90 @@ LIMIT 5;
 
 -- Result: Top: month-to-month, fiber, electronic check, 49242.14 --
 -- Insight: Contact this group first. --
+
+
+-- Q19. Primary keys (Constraints) --
+-- Meaning: Which column identifies each row? --
+
+SELECT m.name AS table_name , p.name AS column_name
+from sqlite_master m , pragma_table_info(m.name) p
+WHERE m.type = 'table' AND p.pk = 1 ; 
+
+-- Result: customer_id in all 4 tables --
+-- Insight: No customer can repeat within a table. --
+
+
+-- Q20. NOT NULL and CHECK rules (Constraints) --
+-- Meaning: Which values are required or restricted? --
+
+select name , sql from sqlite_master
+WHERE type = 'table';
+
+-- Result: The table definitions show the rules --
+-- Insight: Invalid data is blocked when it is entered. --
+
+
+-- Q21. Foreign keys (Constraints) --
+-- Meaning: Which columns link the tables? --
+
+SELECT m.name AS table_name, f."from" AS column_name, f."table" AS refers_to
+FROM sqlite_master m, pragma_foreign_key_list(m.name) f
+WHERE m.type='table';
+
+-- Result: services, contracts_billing and churn_labels link to customers --
+-- Insight: Every record belongs to a customer. --
+
+
+-- Q22. UNIQUE and DEFAULT (Constraints) --
+-- Meaning: Can emails repeat, and what is filled in automatically? --
+
+CREATE TABLE test_contacts (
+    id INTEGER PRIMARY KEY,
+    email TEXT UNIQUE,
+    status TEXT DEFAULT 'New'
+);
+INSERT INTO test_contacts (email) VALUES ('a@test.com');
+SELECT * FROM test_contacts;
+INSERT INTO test_contacts (email) VALUES ('a@test.com');
+
+-- Result: Status becomes New, and the repeated email gives an error --
+-- Insight: These rules keep data clean. --
+
+
+-- Q23. Above average charge (Subquery) --
+-- Meaning: Who pays more than the typical customer? --
+
+SELECT count(customer_id) , monthly_charges
+FROM contracts_billing
+WHERE monthly_charges > (SELECT AVG(monthly_charges) FROM contracts_billing) ;
+
+-- Result: 3679 customers --
+-- Insight: These are the higher-paying customers. --
+
+
+-- Q24. Above contract average (Subquery) --
+-- Meaning: Who pays more than others on the same contract? --
+
+SELECT b.customer_id, b.contract, b.monthly_charges
+FROM contracts_billing b
+WHERE b.monthly_charges > (SELECT AVG(x.monthly_charges)
+                           FROM contracts_billing x
+                           WHERE x.contract=b.contract);
+
+-- Result: 3681 customers --
+-- Insight: This compares similar customers fairly. --
+
+
+-- Q25.  Risky payment methods (Subquery) --
+-- Meaning: Which methods churn more than average? --
+
+SELECT payment_method, ROUND(100.0*AVG(churn),1) AS churn_rate
+FROM customer_features
+GROUP BY payment_method
+HAVING AVG(churn) > (SELECT AVG(churn) FROM customer_features);
+
+-- Result: Electronic check 42.3% --
+-- Insight: It is the only method above the overall 26.0%. --
 
 
 
