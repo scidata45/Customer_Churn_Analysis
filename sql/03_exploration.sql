@@ -35,9 +35,8 @@ ORDER by contract , churn ;
 -- Result: Month-to-month: churned 76.48, stayed 54.84 --
 -- Insight: Churned customers paid more in every contract. --
 
-
--- ===== Day 2 (25 Dec): Contract and tenure =====
- 
+  -- ===== Day 2 (25 Dec): Contract and tenure =====
+  
 -- Q4. Revenue lost by contract --
 -- Meaning: How much monthly money left? --
 
@@ -165,15 +164,18 @@ GROUP BY paperless_billing;
 
 -- ===== Day 5 (28 Dec): Services =====
 
--- Q3. Average charge by contract and churn --
--- Meaning: Did leavers pay more? --
+-- Q13. Churn by internet service (JOIN) --
+-- Meaning: Do services differ? --
 
-SELECT contract, churn, ROUND(AVG(monthly_charges),2) AS avg_charge
-FROM customer_features
-GROUP BY contract, churn;
+SELECT s.internet_service, COUNT(*) AS customers,
+       ROUND(100.0*SUM(CASE WHEN l.churn='Yes' THEN 1 ELSE 0 END)/COUNT(*),1) AS churn_rate
+FROM services s
+JOIN churn_labels l ON s.customer_id=l.customer_id
+GROUP BY s.internet_service
+ORDER by churn_rate DESC ;
 
--- Result: Churned vs stayed: month-to-month 76.48 vs 54.84, one year 78.84 vs 61.86, two year 85.30 vs 64.27 --
--- Insight: Churned customers paid more in every contract. --
+-- Result: Fiber 38.1%, DSL 22.1%, none 5.9% --
+-- Insight: Investigate price or quality for fiber. --
 
 
 -- Q14. Churn by tech support --
@@ -236,6 +238,7 @@ LIMIT 5;
 -- Result: Top: month-to-month, fiber, electronic check, 49242.14 --
 -- Insight: Contact this group first. --
 
+-- ============= CONSTRAINT & SUBQUERY ================ -- 
 
 -- Q19. Primary keys (Constraints) --
 -- Meaning: Which column identifies each row? --
